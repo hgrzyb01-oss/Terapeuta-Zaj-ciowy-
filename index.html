@@ -3,22 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#05080f" />
-  <title>Terapia Zajęciowa – Trener Egzaminacyjny</title>
+  <meta name="theme-color" content="#0f243d" />
+  <title>Akademia MED.13 – Terapeuta Zajęciowy</title>
   <style>
     :root {
-      --bg: #05080f;
-      --surface: #0c1220;
-      --surface-2: #121b2e;
-      --border: rgba(0, 229, 255, 0.22);
-      --cyan: #00e5ff;
-      --cyan-glow: rgba(0, 229, 255, 0.18);
-      --green: #00e676;
-      --red: #ff5252;
-      --amber: #ffca28;
-      --text: #e8f1f8;
-      --muted: #8ea3b8;
+      --navy: #0f243d;
+      --navy-light: #1a3a5f;
+      --teal: #0d9488;
+      --teal-light: #14b8a6;
+      --teal-soft: #e6f7f5;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
       --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 36, 61, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -27,19 +33,24 @@
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh;
-      padding-bottom: 90px;
       line-height: 1.5;
+      padding-bottom: 84px;
     }
 
+    /* Header */
     header {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 18px;
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(5, 8, 15, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(15, 36, 61, 0.18);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -52,849 +63,1036 @@
       gap: 10px;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 12px var(--cyan);
-    }
-
-    .brand h1 {
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal-light), var(--teal));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
       color: #fff;
     }
 
-    .progress-pill {
-      font-size: 0.78rem;
-      color: var(--cyan);
-      border: 1px solid var(--border);
-      background: var(--cyan-glow);
-      padding: 5px 10px;
+    .brand h1 { font-size: 1.02rem; font-weight: 700; line-height: 1.2; }
+    .brand p { font-size: 0.72rem; color: #cbd5e1; }
+
+    .xp-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
       border-radius: 999px;
-      white-space: nowrap;
+      font-size: 0.78rem;
       font-weight: 600;
+      white-space: nowrap;
+      color: #5eead4;
     }
 
+    /* Layout */
     main {
-      max-width: 780px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 18px 16px;
+      padding: 18px 14px;
     }
 
-    .section { display: none; animation: fadeIn 0.25s ease; }
-    .section.active { display: block; }
+    .view { display: none; animation: fadeIn 0.22s ease; }
+    .view.active { display: block; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Filter chips */
-    .chips {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
     }
-    .chips::-webkit-scrollbar { display: none; }
 
-    .chip {
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.1);
+    .section-sub {
+      font-size: 0.88rem;
       color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .chip.active {
-      background: var(--cyan-glow);
-      border-color: var(--cyan);
-      color: var(--cyan);
-      font-weight: 600;
-    }
-
-    /* Flashcards */
-    .flashcard-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .scene {
-      perspective: 1200px;
-      height: 290px;
-      cursor: pointer;
       margin-bottom: 16px;
     }
 
-    .card-3d {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(.22,1,.36,1);
-    }
-
-    .card-3d.is-flipped { transform: rotateY(180deg); }
-
-    .card-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      background: linear-gradient(155deg, var(--surface-2), var(--surface));
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    /* Hero Progress */
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: #fff;
+      border: none;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .hero h2 { font-size: 1.2rem; font-weight: 700; }
+    .hero p { font-size: 0.85rem; color: #cbd5e1; }
+
+    .progress-bar-wrap {
+      background: rgba(255,255,255,0.16);
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+    .progress-bar-fill {
+      background: linear-gradient(90deg, var(--teal-light), #5eead4);
+      height: 100%;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+
+    /* Module Tiles */
+    .tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: 0.18s;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      overflow-y: auto;
+      gap: 6px;
     }
-
-    .card-back { transform: rotateY(180deg); border-color: rgba(0, 230, 118, 0.4); }
-
-    .card-cat {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--cyan);
-      margin-bottom: 12px;
-      font-weight: 700;
-    }
-
-    .card-term {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .card-def {
-      font-size: 0.98rem;
-      color: var(--text);
-      line-height: 1.55;
-    }
-
-    .card-hint {
-      position: absolute;
-      bottom: 14px;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .controls {
+    .tile:hover { border-color: var(--teal); transform: translateY(-2px); }
+    .tile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--teal-soft);
+      color: var(--teal);
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 4px;
     }
+    .tile h3 { font-size: 0.98rem; color: var(--navy); font-weight: 700; }
+    .tile p { font-size: 0.8rem; color: var(--muted); }
 
-    .controls-3 {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 10px;
-    }
-
+    /* Buttons */
     button {
       font-family: inherit;
       cursor: pointer;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text);
-      padding: 12px 16px;
-      font-size: 0.92rem;
+      color: var(--navy);
+      padding: 10px 15px;
+      font-size: 0.88rem;
       font-weight: 600;
-      transition: 0.18s;
+      transition: 0.16s;
     }
-    button:active { transform: scale(0.97); }
-
-    .btn-know {
-      background: rgba(0, 230, 118, 0.12);
-      border-color: rgba(0, 230, 118, 0.5);
+    button:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #0f766e; }
+    .btn-navy {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+    .btn-soft {
+      background: var(--teal-soft);
+      border-color: #99f6e4;
+      color: var(--teal);
+    }
+    .btn-green {
+      background: var(--green-soft);
+      border-color: #86efac;
       color: var(--green);
     }
-    .btn-repeat {
-      background: rgba(255, 202, 40, 0.1);
-      border-color: rgba(255, 202, 40, 0.45);
+    .btn-amber {
+      background: var(--amber-soft);
+      border-color: #fcd34d;
       color: var(--amber);
     }
-    .btn-primary {
-      background: var(--cyan-glow);
-      border-color: var(--cyan);
-      color: var(--cyan);
+
+    /* Pills / Chips */
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .chip.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
     }
 
-    /* Search & Glossary */
-    .search-box {
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Inputs */
+    input[type="search"], input[type="text"], select, textarea {
       width: 100%;
-      padding: 13px 16px;
+      padding: 11px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.95rem;
-      margin-bottom: 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
       outline: none;
-    }
-    .search-box:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px var(--cyan-glow); }
-
-    .glossary-item {
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 14px;
-      padding: 14px 16px;
       margin-bottom: 10px;
     }
-    .glossary-item-head {
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+    }
+
+    /* Flashcards 3D */
+    .scene {
+      perspective: 1100px;
+      height: 250px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .card-3d {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(.22,1,.36,1);
+    }
+    .card-3d.is-flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+      overflow-y: auto;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+      border-color: var(--teal);
+      background: #f0fdfa;
+    }
+    .card-term { font-size: 1.35rem; font-weight: 800; color: var(--navy); }
+    .card-def { font-size: 0.96rem; color: var(--text); }
+    .card-hint { position: absolute; bottom: 12px; font-size: 0.74rem; color: var(--muted); }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .btn-row-3 { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; }
+
+    /* Quiz / Exams */
+    .quiz-meta {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 4px;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 10px;
     }
-    .glossary-term { font-weight: 700; color: var(--cyan); font-size: 1rem; }
-    .glossary-tag { font-size: 0.7rem; color: var(--muted); border: 1px solid rgba(255,255,255,0.12); padding: 2px 8px; border-radius: 999px; }
-    .glossary-def { font-size: 0.9rem; color: var(--text); }
+    .timer-pill {
+      background: var(--amber-soft);
+      color: var(--amber);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+    .quiz-q { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      font-weight: 500;
+      background: #f8fafc;
+    }
+    .opt-btn.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 600; }
+    .opt-btn.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); font-weight: 600; }
+    .explain-box {
+      background: var(--teal-soft);
+      border-left: 4px solid var(--teal);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin: 12px 0;
+      display: none;
+    }
 
-    /* Exams */
-    .exam-grid {
-      display: grid;
-      gap: 12px;
-      margin-bottom: 18px;
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
     }
-    .exam-card {
-      background: linear-gradient(145deg, var(--surface-2), var(--surface));
-      border: 1px solid var(--border);
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--teal); }
+
+    /* Coffee banner */
+    .coffee-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
     }
-    .exam-card h3 { font-size: 1.05rem; color: #fff; margin-bottom: 4px; }
-    .exam-card p { font-size: 0.84rem; color: var(--muted); }
-    .exam-score { font-size: 0.82rem; color: var(--green); font-weight: 700; margin-top: 4px; }
-
-    .quiz-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-    .quiz-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      color: var(--cyan);
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-    .quiz-q { font-size: 1.06rem; font-weight: 600; color: #fff; margin-bottom: 16px; }
-    .quiz-opts { display: grid; gap: 10px; margin-bottom: 14px; }
-    .opt-btn {
-      text-align: left;
-      padding: 13px 15px;
-      font-weight: 500;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: var(--surface-2);
-    }
-    .opt-btn.correct { border-color: var(--green); background: rgba(0, 230, 118, 0.14); color: var(--green); }
-    .opt-btn.wrong { border-color: var(--red); background: rgba(255, 82, 82, 0.14); color: var(--red); }
-
-    .quiz-explain {
-      background: rgba(0, 229, 255, 0.08);
-      border-left: 3px solid var(--cyan);
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      color: var(--text);
-      margin-bottom: 14px;
-      display: none;
-    }
-
-    .summary-box {
-      text-align: center;
-      padding: 24px 12px;
-    }
-    .summary-score {
-      font-size: 2.8rem;
-      font-weight: 800;
-      color: var(--cyan);
-      margin: 8px 0;
+    .coffee-box h4 { color: #92400e; font-size: 0.95rem; }
+    .coffee-box p { color: #b45309; font-size: 0.8rem; }
+    .coffee-btn {
+      background: #f59e0b;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.85rem;
     }
 
     /* Bottom Navigation */
     nav.bottom-nav {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(5, 8, 15, 0.96);
-      backdrop-filter: blur(12px);
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-      z-index: 30;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 40;
+      box-shadow: 0 -2px 12px rgba(15, 36, 61, 0.06);
     }
-
     .nav-btn {
       background: none;
       border: none;
       color: var(--muted);
-      padding: 8px 4px;
-      font-size: 0.78rem;
+      padding: 6px 2px;
+      font-size: 0.7rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       border-radius: 10px;
+      font-weight: 600;
     }
-    .nav-btn span.icon { font-size: 1.25rem; }
-    .nav-btn.active { color: var(--cyan); background: var(--cyan-glow); }
+    .nav-btn .ico { font-size: 1.2rem; }
+    .nav-btn.active { color: var(--teal); background: var(--teal-soft); }
+
+    .list-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .list-item:last-child { border-bottom: none; }
+    .list-item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .list-term { font-weight: 700; color: var(--navy); }
+    .fav-btn { background: none; border: none; padding: 2px 6px; font-size: 1.1rem; color: var(--muted); }
+    .fav-btn.active { color: #f59e0b; }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">
-    <div class="brand-dot"></div>
-    <h1>Terapia Zajęciowa • Egzamin</h1>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">TZ</div>
+      <div>
+        <h1>Akademia MED.13</h1>
+        <p>Terapeuta zajęciowy • Nauka i egzamin</p>
+      </div>
+    </div>
+    <div class="xp-pill" id="xpPill">Poz. 1 • 0 XP</div>
   </div>
-  <div class="progress-pill" id="masteredPill">0 / 0 umiem</div>
 </header>
 
 <main>
-  <!-- FISZKI -->
-  <section id="tab-flashcards" class="section active">
-    <div class="chips" id="fcCategories"></div>
-    <div class="flashcard-meta">
-      <span id="fcCounter">1 / 1</span>
-      <span id="fcStatus">Do nauki</span>
-    </div>
-    <div class="scene" onclick="flipCard()">
-      <div class="card-3d" id="card3d">
-        <div class="card-face card-front">
-          <div class="card-cat" id="fcCat"></div>
-          <div class="card-term" id="fcTerm"></div>
-          <div class="card-hint">Dotknij, aby obrócić fiszkę</div>
+  <!-- 1. START / CENTRUM CODZIENNEJ NAUKI -->
+  <section id="view-home" class="view active">
+    <div class="card hero">
+      <div class="hero-top">
+        <div>
+          <h2>Centrum codziennej nauki</h2>
+          <p id="heroGreeting">Twój postęp przygotowania do kwalifikacji MED.13</p>
         </div>
-        <div class="card-face card-back">
-          <div class="card-cat">Definicja</div>
-          <div class="card-def" id="fcDef"></div>
-          <div class="card-hint">Dotknij, aby wrócić</div>
-        </div>
+        <button class="btn-primary" onclick="go('exams')">Rozpocznij egzamin</button>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="heroProgressFill"></div>
+      </div>
+      <div class="hero-stats">
+        <span id="heroMastered">Opanowane pojęcia: 0 / 0</span>
+        <span id="heroPct">0%</span>
       </div>
     </div>
-    <div class="controls">
-      <button class="btn-repeat" onclick="markCard(false)">Powtórz</button>
-      <button class="btn-know" onclick="markCard(true)">Umiem ✓</button>
+
+    <div class="grid-4">
+      <div class="tile" onclick="go('academy')">
+        <div class="tile-icon">📚</div>
+        <h3>Akademia MED.13</h3>
+        <p>6 działów, fiszki 3D i wyszukiwarka pojęć</p>
+      </div>
+      <div class="tile" onclick="go('practice')">
+        <div class="tile-icon">🧩</div>
+        <h3>Praktyka i plany</h3>
+        <p>Scenariusze zajęć, przypadki i generator</p>
+      </div>
+      <div class="tile" onclick="go('exams')">
+        <div class="tile-icon">📝</div>
+        <h3>Egzaminator MED.13</h3>
+        <p>Arkusze z licznikiem czasu i wyjaśnieniami</p>
+      </div>
+      <div class="tile" onclick="go('planner')">
+        <div class="tile-icon">🗒️</div>
+        <h3>Notatki i praktyki</h3>
+        <p>Dziennik praktyk, checklisty i ulubione</p>
+      </div>
     </div>
-    <div class="controls-3">
-      <button onclick="prevCard()">←</button>
-      <button onclick="shuffleCards()">Losuj kolejność</button>
-      <button onclick="nextCard()">→</button>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">Fiszka dnia</span>
+        <h3 id="dailyTerm" style="color:var(--navy);margin-bottom:6px;"></h3>
+        <p id="dailyDef" style="font-size:0.88rem;color:var(--muted);"></p>
+      </div>
+      <div class="card">
+        <span class="tag">Wyzwanie tygodnia</span>
+        <h3 style="color:var(--navy);margin-bottom:6px;">Powtórz 10 pojęć i rozwiąż 1 arkusz</h3>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:10px;">Za każdą opanowaną fiszkę dostajesz +10 XP, a za ukończony egzamin +50 XP.</p>
+        <button class="btn-soft" onclick="go('academy')">Idź do fiszek</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Pytanie dnia</span>
+      <div id="dailyQuestionBox"></div>
+    </div>
+
+    <div class="coffee-box">
+      <div>
+        <h4>Podoba Ci się Akademia MED.13?</h4>
+        <p>Platforma jest darmowa. Możesz wesprzeć rozwój kolejnych arkuszy i scenariuszy.</p>
+      </div>
+      <a class="coffee-btn" href="https://buycoffee.to/" target="_blank" rel="noopener">Postaw kawę ☕</a>
     </div>
   </section>
 
-  <!-- POJĘCIA -->
-  <section id="tab-glossary" class="section">
-    <input type="search" id="glossarySearch" class="search-box" placeholder="Szukaj pojęcia lub definicji (np. afazja, ergoterapia, Braille)..." oninput="renderGlossary()" />
-    <div class="chips" id="glCategories"></div>
-    <div id="glossaryList"></div>
+  <!-- 2. AKADEMIA MED.13 -->
+  <section id="view-academy" class="view">
+    <h2 class="section-title">Akademia MED.13</h2>
+    <p class="section-sub">Podział na działy programowe, interaktywne fiszki i wyszukiwarka pojęć.</p>
+
+    <div class="chips" id="academyCats"></div>
+
+    <div class="card">
+      <div class="quiz-meta">
+        <span id="fcMetaCat">Dział</span>
+        <span id="fcCounter">1 / 1</span>
+      </div>
+      <div class="scene" onclick="flipCard()">
+        <div class="card-3d" id="card3d">
+          <div class="card-face">
+            <div class="tag" id="fcTag"></div>
+            <div class="card-term" id="fcTerm"></div>
+            <div class="card-hint">Dotknij, aby obrócić fiszkę</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="tag">Definicja</div>
+            <div class="card-def" id="fcDef"></div>
+            <div class="card-hint">Dotknij, aby wrócić</div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-amber" onclick="markCard(false)">Powtórz</button>
+        <button class="btn-green" onclick="markCard(true)">Umiem ✓ (+10 XP)</button>
+      </div>
+      <div class="btn-row-3">
+        <button onclick="prevCard()">←</button>
+        <button onclick="shuffleCards()">Losuj kolejność</button>
+        <button onclick="nextCard()">→</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--navy);margin-bottom:10px;">Wyszukiwarka pojęć</h3>
+      <input type="search" id="glossarySearch" placeholder="Szukaj pojęcia (np. afazja, ergoterapia, Braille, BHP)..." oninput="renderGlossary()" />
+      <div id="glossaryList"></div>
+    </div>
   </section>
 
-  <!-- ARKUSZE EGZAMINACYJNE -->
-  <section id="tab-exams" class="section">
-    <div id="examSelector" class="exam-grid"></div>
+  <!-- 3. PRAKTYKA TERAPEUTYCZNA -->
+  <section id="view-practice" class="view">
+    <h2 class="section-title">Praktyka terapeutyczna</h2>
+    <p class="section-sub">Biblioteka ćwiczeń, generator planów zajęć i przypadki kliniczne.</p>
+
+    <div class="card">
+      <span class="tag">Generator planów terapii</span>
+      <h3 style="color:var(--navy);margin-bottom:10px;">Utwórz scenariusz zajęć</h3>
+      <div class="grid-2" style="margin-bottom:6px;">
+        <div>
+          <label style="font-size:0.8rem;font-weight:700;color:var(--muted);">Podopieczny</label>
+          <select id="genClient">
+            <option value="Senior po udarze (osłabienie prawej ręki, afazja ruchowa)">Senior po udarze</option>
+            <option value="Osoba z niepełnosprawnością wzroku (ociemniała)">Osoba niewidoma / słabowidząca</option>
+            <option value="Senior z otępieniem łagodnym">Senior z otępieniem</option>
+            <option value="Uczestnik WTZ z niepełnosprawnością intelektualną">Uczestnik WTZ</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.8rem;font-weight:700;color:var(--muted);">Cel zajęć</label>
+          <select id="genGoal">
+            <option value="Usprawnianie motoryki małej i koordynacji">Motoryka mała</option>
+            <option value="Stymulacja pamięci, uwagi i funkcji poznawczych">Trening pamięci i koncentracji</option>
+            <option value="Redukcja napięcia i wyrażenie emocji">Wyciszenie i emocje</option>
+            <option value="Integracja w grupie i komunikacja">Komunikacja i integracja</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.8rem;font-weight:700;color:var(--muted);">Metoda</label>
+          <select id="genMethod">
+            <option value="Arteterapia (plastykoterapia / muzykoterapia)">Arteterapia</option>
+            <option value="Ergoterapia (prace manualne)">Ergoterapia</option>
+            <option value="Socjoterapia (ludoterapia / rekreacja)">Socjoterapia</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.8rem;font-weight:700;color:var(--muted);">Czas trwania</label>
+          <select id="genTime">
+            <option value="30 minut">30 minut</option>
+            <option value="45 minut" selected>45 minut</option>
+            <option value="60 minut">60 minut</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="generatePlan()">Wygeneruj plan zajęć</button>
+      <div id="genOutput" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Przypadek kliniczny</span>
+      <h3 style="color:var(--navy);margin-bottom:6px;">Senior po udarze mózgu</h3>
+      <p style="font-size:0.9rem;margin-bottom:10px;">
+        Pan Marek (72 l.) przebył udar lewej półkuli. Ma trudności z płynnym wypowiadaniem słów (rozumie polecenia) oraz niedowład prawej dłoni. Jakie działania terapeutyczne dobierzesz jako pierwsze?
+      </p>
+      <button class="opt-btn" onclick="checkCase(this, false)">A. Złożone krzyżówki pisane prawą ręką i głośne czytanie długiego tekstu.</button>
+      <button class="opt-btn" onclick="checkCase(this, true)">B. Komunikację wspomagającą (AAC, krótkie pytania tak/nie) oraz ćwiczenia chwytu miękką masą plastyczną i muzykę relaksacyjną.</button>
+      <button class="opt-btn" onclick="checkCase(this, false)">C. Szydełkowanie w grupie i samodzielne gotowanie w szybkim tempie.</button>
+      <div class="explain-box" id="caseExplain">
+        <strong>Omówienie:</strong> Pan Marek ma objawy afazji ruchowej (rozumie mowę, ale trudno mu mówić) i niedowładu. Należy obniżyć frustrację przez proste formy komunikacji (AAC) i stopniowo usprawniać dłoń prostymi technikami plastycznymi/ergoterapeutycznymi bez nadmiernego obciążenia.
+      </div>
+    </div>
+
+    <h3 style="color:var(--navy);margin:14px 0 8px;">Biblioteka scenariuszy</h3>
+    <div class="grid-2" id="scenariosList"></div>
+  </section>
+
+  <!-- 4. EGZAMINATOR MED.13 -->
+  <section id="view-exams" class="view">
+    <h2 class="section-title">Egzaminator MED.13</h2>
+    <p class="section-sub">Egzaminy próbne z licznikiem czasu, losowaniem pytań i historią wyników.</p>
+    <div id="examSelector"></div>
     <div id="examRunner" style="display:none;"></div>
+  </section>
+
+  <!-- 5. NOTATKI, ULUBIONE I PLANER PRAKTYK -->
+  <section id="view-planner" class="view">
+    <h2 class="section-title">Notatki i planer praktyk</h2>
+    <p class="section-sub">Zapisuj własne obserwacje, ulubione pojęcia i odhaczaj umiejętności z praktyk.</p>
+
+    <div class="card">
+      <span class="tag">Własne notatki</span>
+      <textarea id="userNotes" rows="4" placeholder="Zapisz swoje notatki z zajęć, ważne definicje lub pytania do powtórki..."></textarea>
+      <button class="btn-primary" onclick="saveNotes()">Zapisz notatki</button>
+      <span id="notesSaved" style="font-size:0.8rem;color:var(--green);margin-left:10px;"></span>
+    </div>
+
+    <div class="card">
+      <span class="tag">Checklista umiejętności (praktyki)</span>
+      <div id="checklistWrap"></div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Ulubione pojęcia</span>
+      <div id="favList"></div>
+    </div>
   </section>
 </main>
 
 <nav class="bottom-nav">
-  <button class="nav-btn active" onclick="switchTab('flashcards', this)">
-    <span class="icon">🗂️</span>
-    <span>Fiszki</span>
-  </button>
-  <button class="nav-btn" onclick="switchTab('glossary', this)">
-    <span class="icon">📘</span>
-    <span>Pojęcia</span>
-  </button>
-  <button class="nav-btn" onclick="switchTab('exams', this)">
-    <span class="icon">📝</span>
-    <span>Arkusze</span>
-  </button>
+  <button class="nav-btn active" onclick="go('home')"><span class="ico">🏠</span><span>Start</span></button>
+  <button class="nav-btn" onclick="go('academy')"><span class="ico">📚</span><span>Akademia</span></button>
+  <button class="nav-btn" onclick="go('practice')"><span class="ico">🧩</span><span>Praktyka</span></button>
+  <button class="nav-btn" onclick="go('exams')"><span class="ico">📝</span><span>Egzamin</span></button>
+  <button class="nav-btn" onclick="go('planner')"><span class="ico">🗒️</span><span>Planer</span></button>
 </nav>
 
 <script>
 const TERMS = [
-  // Słownik i zaburzenia
-  { id: 1, cat: "Słownik", term: "AAC (komunikacja alternatywna)", def: "Wspomagające i Alternatywne Sposoby Komunikowania się – formy ekspresji inne niż język mówiony, mające zwiększyć możliwości lub skompensować trudności komunikacyjne." },
-  { id: 2, cat: "Słownik", term: "Afazja ruchowa", def: "Zaburzenie mowy po uszkodzeniu mózgu, w którym chory rozumie mowę i wie, co chce powiedzieć, ale nie może płynnie wypowiadać słów." },
-  { id: 3, cat: "Słownik", term: "Afazja czuciowa", def: "Zaburzenie, w którym chory nie rozumie pytań, poleceń i wypowiadanych zdań, nawet jeśli zachowuje zdolność mówienia." },
-  { id: 4, cat: "Słownik", term: "Agnozja", def: "Utrata zdolności rozpoznawania znanych przedmiotów lub zdarzeń (najczęściej agnozja wzrokowa)." },
-  { id: 5, cat: "Słownik", term: "Akatyzja", def: "Przymus bycia w ciągłym ruchu, pobudzenie ruchowe, lęk i niemożność usiedzenia nieruchomo." },
-  { id: 6, cat: "Słownik", term: "Alfabet Lorma", def: "Alfabet dotykowy osób głuchoniewidomych (system punktów, linii i znaków kreślonych na dłoni)." },
-  { id: 7, cat: "Słownik", term: "Amnezja wsteczna vs. następcza", def: "Wsteczna – niemożność przypomnienia wydarzeń sprzed choroby. Następcza – trudność w zapamiętywaniu nowych faktów." },
-  { id: 8, cat: "Słownik", term: "Apraksja", def: "Zaburzenie neurologiczne powodujące niezdolność lub trudność w wykonywaniu znanych czynności celowych na polecenie (np. użycie nożyczek)." },
-  { id: 9, cat: "Słownik", term: "Ataksja", def: "Niezborność ruchowa – obniżona koordynacja ruchów i zaburzenia równowagi wynikające z uszkodzenia układu nerwowego." },
-  { id: 10, cat: "Słownik", term: "Atonia", def: "Zanik lub zmniejszenie zdolności do skurczu mięśni gładkich lub poprzecznie prążkowanych (np. atonia jelit)." },
-  { id: 11, cat: "Słownik", term: "Dysfagia", def: "Utrudnione przełykanie pokarmów lub płynów." },
-  { id: 12, cat: "Słownik", term: "Dyzartria", def: "Niewłaściwa artykulacja wywołana nieprawidłowym funkcjonowaniem aparatu ruchowego mowy (jamy ustnej, podniebienia, gardła, szyi)." },
-  { id: 13, cat: "Słownik", term: "Echolalia", def: "Zaburzenie polegające na bezcelowym powtarzaniu słów lub zwrotów wypowiedzianych przez inne osoby." },
-  { id: 14, cat: "Słownik", term: "Konfabulacja", def: "Wspomnienie rzekome – nieświadome uzupełnianie luk pamięciowych nieprawdziwymi informacjami, w których prawdziwość chory wierzy." },
-  { id: 15, cat: "Słownik", term: "Plegia (rodzaje)", def: "Całkowite porażenie: monoplegia (1 kończyna), diplegia/paraplegia (2, zwykle dolne), hemiplegia (połowicze), triplegia (3), tetraplegia/quadriplegia (4 kończyny)." },
-  { id: 16, cat: "Słownik", term: "Parestezja", def: "Nieprawidłowe odczuwanie bodźców – mrowienie, drętwienie, kłucie lub pieczenie w wyniku uszkodzenia nerwów obwodowych." },
-  { id: 17, cat: "Słownik", term: "Rewalidacja", def: "Całokształt działań edukacyjnych, terapeutycznych i wychowawczych mających na celu przywrócenie osobie z niepełnosprawnością możliwie pełnej sprawności." },
-  { id: 18, cat: "Słownik", term: "Spastyczność", def: "Zaburzenie pracy mięśni polegające na ich wzmożonym napięciu, ograniczające ruchomość i powodujące ból." },
-  { id: 19, cat: "Słownik", term: "Tyflopedagogika / Surdopedagogika / Oligofrenopedagogika", def: "Tyflopedagogika – osoby niewidome i niedowidzące. Surdopedagogika – głuche i niedosłyszące. Oligofrenopedagogika – niepełnosprawność intelektualna." },
-  { id: 20, cat: "Słownik", term: "Środowiskowe Domy Samopomocy (typy A–D)", def: "A: przewlekle psychicznie chorzy; B: niepełnosprawność intelektualna; C: inne przewlekłe zaburzenia psychiczne; D: spektrum autyzmu lub niepełnosprawności sprzężone." },
+  { id: 1, cat: "Anatomia i fizjologia", term: "Ataksja", def: "Niezborność ruchowa – obniżona koordynacja ruchów i zaburzenia równowagi spowodowane uszkodzeniem układu nerwowego." },
+  { id: 2, cat: "Anatomia i fizjologia", term: "Atonia", def: "Zanik lub zmniejszenie zdolności do skurczu mięśni gładkich lub poprzecznie prążkowanych." },
+  { id: 3, cat: "Anatomia i fizjologia", term: "Dysfagia", def: "Utrudnione przełykanie pokarmów lub płynów." },
+  { id: 4, cat: "Anatomia i fizjologia", term: "Parestezja", def: "Nieprawidłowe odczuwanie bodźców – mrowienie, drętwienie, kłucie lub pieczenie w wyniku uszkodzenia nerwów obwodowych." },
+  { id: 5, cat: "Anatomia i fizjologia", term: "Plegia (rodzaje)", def: "Monoplegia (1 kończyna), diplegia/paraplegia (2, zwykle dolne), hemiplegia (połowicze), triplegia (3), tetraplegia/quadriplegia (4 kończyny)." },
+  { id: 6, cat: "Anatomia i fizjologia", term: "Spastyczność", def: "Wzmożone napięcie mięśniowe ograniczające ruchomość i powodujące ból." },
 
-  // Klasyfikacja, metody i techniki
-  { id: 21, cat: "Rodzaje i metody", term: "Klasyfikacja terapii zajęciowej", def: "Hierarchia od najbardziej ogólnego do najwęższego: 1. Rodzaj (ergoterapia, socjoterapia, arteterapia) → 2. Metoda → 3. Technika (różnicuje ją materiał lub narzędzie)." },
-  { id: 22, cat: "Rodzaje i metody", term: "Ergoterapia", def: "Terapia pracą i zajęciami manualnymi (np. dziewiarstwo, hafciarstwo, tkactwo, krawiectwo, kaletnictwo, stolarstwo, ogrodnictwo, wikliniarstwo, garncarstwo)." },
-  { id: 23, cat: "Rodzaje i metody", term: "Socjoterapia", def: "Terapia zaburzeń zachowania i emocji w toku spotkań grupowych (ludoterapia, terapia ruchem, trening umiejętności społecznych, rekreacja i silwoterapia)." },
-  { id: 24, cat: "Rodzaje i metody", term: "Silwoterapia", def: "Oddziaływanie pięknem przyrody – terapia poprzez spacery po lesie (metoda: rekreacja w ramach socjoterapii)." },
-  { id: 25, cat: "Rodzaje i metody", term: "Arteterapia (1939, Hill)", def: "Lecznicze wykorzystanie twórczości i sztuki (plastyka, muzyka, literatura, teatr, film, taniec) do symbolicznego wyrażania emocji i poprawy jakości życia." },
-  { id: 26, cat: "Rodzaje i metody", term: "Muzykoterapia: bierna vs. czynna", def: "Bierna (receptywna) – sam odbiór muzyki (aktywizująca lub relaksacyjna). Czynna (aktywna) – pacjent gra na instrumencie lub śpiewa." },
-  { id: 27, cat: "Rodzaje i metody", term: "Biblioterapia (3 rodzaje wg Rubin)", def: "1. Instytucjonalna (dydaktyczna, np. w szpitalu). 2. Kliniczna (literatura wyobrażeniowa w grupie). 3. Rozwojowa (wychowawcza, w szkole/dla rozwoju osobistego)." },
-  { id: 28, cat: "Rodzaje i metody", term: "Dramatoterapia (psychodrama)", def: "Terapia poprzez odgrywanie ról, improwizację i spektakle (wyróżnia się kliniczną oraz rozwojową)." },
-  { id: 29, cat: "Rodzaje i metody", term: "Choreoterapia", def: "Terapia tańcem i swobodnym ruchem inspirowanym muzyką i sygnałami z własnego ciała; sprzyja integracji psychofizycznej." },
-  { id: 30, cat: "Rodzaje i metody", term: "Plastykoterapia", def: "Wykorzystanie rysunku, malarstwa, grafiki, rzeźby i sztuk użytkowych do niewerbalnego wyrażania trudnych emocji i usprawniania manualnego." },
-  { id: 31, cat: "Rodzaje i metody", term: "Metoda Weroniki Sherborne", def: "Metoda Ruchu Rozwijającego – budowanie świadomości własnego ciała, przestrzeni i relacji z drugim człowiekiem poprzez ruch i dotyk." },
-  { id: 32, cat: "Rodzaje i metody", term: "Metoda NDT-Bobath i Vojty", def: "NDT-Bobath: hamuje patologiczne odruchy i normalizuje napięcie mięśniowe. Vojty: aktywuje zakodowane wzorce ruchowe poprzez nacisk na odpowiednie punkty ciała." },
+  { id: 7, cat: "Psychologia i pedagogika", term: "Afazja ruchowa vs. czuciowa", def: "Ruchowa: chory rozumie mowę, ale nie może płynnie mówić. Czuciowa: chory nie rozumie pytań i poleceń." },
+  { id: 8, cat: "Psychologia i pedagogika", term: "Agnozja", def: "Utrata zdolności rozpoznawania oczywistych przedmiotów lub zdarzeń (najczęściej wzrokowa)." },
+  { id: 9, cat: "Psychologia i pedagogika", term: "Amnezja wsteczna vs. następcza", def: "Wsteczna: utrata wspomnień sprzed choroby. Następcza: trudność w zapamiętywaniu nowych faktów." },
+  { id: 10, cat: "Psychologia i pedagogika", term: "Konfabulacja", def: "Wspomnienie rzekome – nieświadome uzupełnianie luk pamięciowych nieprawdziwymi informacjami, w które chory wierzy." },
+  { id: 11, cat: "Psychologia i pedagogika", term: "Echolalia", def: "Bezcelowe powtarzanie słów lub zwrotów wypowiedzianych przez inne osoby." },
+  { id: 12, cat: "Psychologia i pedagogika", term: "Rewalidacja", def: "Całokształt działań edukacyjnych, terapeutycznych i wychowawczych przywracających osobie z niepełnosprawnością możliwie pełną sprawność." },
 
-  // Proces terapeutyczny
-  { id: 33, cat: "Proces terapeutyczny", term: "6 etapów procesu terapeutycznego", def: "1. Diagnoza terapeutyczna → 2. Określenie celów → 3. Wybór metod i technik → 4. Planowanie → 5. Prowadzenie terapii → 6. Monitorowanie." },
-  { id: 34, cat: "Proces terapeutyczny", term: "3 fazy więzi terapeutycznej", def: "1. „Rozmrażanie” (nawiązanie silnej więzi). 2. Obiektywne omawianie problemów i wyborów. 3. Planowanie przyszłości przez uczestnika." },
-  { id: 35, cat: "Proces terapeutyczny", term: "Diagnoza terapeutyczna", def: "W terapii zajęciowej najważniejsza jest ocena wydolności czynnościowej (sprawności fizycznej, poznawczej, emocjonalnej i społecznej), a nie sama diagnoza medyczna." },
-  { id: 36, cat: "Proces terapeutyczny", term: "Zasada personalizacji i indywidualizacji", def: "Personalizacja: osoba z niepełnosprawnością zawsze pozostaje podmiotem z prawem do godności. Indywidualizacja: dostosowanie działań do możliwości konkretnej osoby." },
-  { id: 37, cat: "Proces terapeutyczny", term: "Formy pracy w procesie kształcenia", def: "Grupowa (2–6 osób wykonujących wspólne zadania), zbiorowa (wszyscy robią to samo we własnym tempie) i indywidualna (zadanie dla konkretnego pacjenta)." },
-  { id: 38, cat: "Proces terapeutyczny", term: "Indywidualny plan – WTZ / DPS / ŚDS", def: "ŚDS: Indywidualny plan postępowania wspierająco-aktywizującego (ocena min. raz na 6 mies.). DPS: Indywidualny plan wsparcia. WTZ: Indywidualny program rehabilitacji i terapii." },
+  { id: 13, cat: "Metody i techniki TZ", term: "Klasyfikacja terapii zajęciowej", def: "Od ogólnego do szczegółowego: Rodzaj (ergoterapia, socjoterapia, arteterapia) → Metoda → Technika (różnicuje materiał lub narzędzie)." },
+  { id: 14, cat: "Metody i techniki TZ", term: "Ergoterapia", def: "Terapia pracą i zajęciami manualnymi (np. tkactwo, hafciarstwo, wikliniarstwo, garncarstwo, kaletnictwo, ogrodnictwo)." },
+  { id: 15, cat: "Metody i techniki TZ", term: "Arteterapia (Hill, 1939)", def: "Lecznicze wykorzystanie sztuki: plastykoterapia, muzykoterapia, biblioterapia, dramatoterapia, choreoterapia, filmoterapia." },
+  { id: 16, cat: "Metody i techniki TZ", term: "Muzykoterapia bierna vs. czynna", def: "Bierna (receptywna) – słuchanie muzyki. Czynna (aktywna) – gra na instrumentach (np. Orffa) i śpiew." },
+  { id: 17, cat: "Metody i techniki TZ", term: "Silwoterapia", def: "Terapia poprzez spacery po lesie i kontakt z przyrodą (socjoterapia → metoda: rekreacja)." },
+  { id: 18, cat: "Metody i techniki TZ", term: "Biblioterapia (wg R. J. Rubin)", def: "Trzy rodzaje: instytucjonalna (dydaktyczna), kliniczna (w grupie z problemami emocjonalnymi), rozwojowa (wychowawcza)." },
 
-  // Niepełnosprawność sensoryczna
-  { id: 39, cat: "Sensoryczna", term: "Wada słuchu: pre-, inter-, postlingwalna", def: "Prelingwalna: przed nabyciem mowy. Interlingwalna: w trakcie nauki mowy. Postlingwalna: po opanowaniu mowy (osoby ogłuchłe)." },
-  { id: 40, cat: "Sensoryczna", term: "Fonogesty", def: "Umowne ruchy jednej dłoni przy twarzy mówiącego, towarzyszące wyraźnej mowie i ułatwiające osobom niesłyszącym odczytywanie mowy z ust." },
-  { id: 41, cat: "Sensoryczna", term: "Muzykoterapia u osób z wadą słuchu", def: "Należy umożliwić podopiecznemu odczuwanie drgań (np. poprzez dotykanie głośnika)." },
-  { id: 42, cat: "Sensoryczna", term: "Niewidomi vs. ociemniali", def: "Niewidomi: od urodzenia lub wczesnego dzieciństwa (przyjęto do 5. roku życia). Ociemniali: utracili wzrok później w ciągu życia." },
-  { id: 43, cat: "Sensoryczna", term: "Blindizmy", def: "Zespoły tików, gestów i póz (np. kołysanie się) u osób niewidomych wynikające z braku kontroli wzrokowej i reakcji na niezidentyfikowane bodźce." },
-  { id: 44, cat: "Sensoryczna", term: "Zasady pracy w pracowni z niewidomym", def: "Stałe miejsce pracy, poznanie układu sali, niezmienianie położenia przedmiotów, drzwi całkowicie otwarte lub zamknięte, dobre oświetlenie dla słabowidzących." },
-  { id: 45, cat: "Sensoryczna", term: "Prawa pracownika z dysfunkcją wzroku (stopień umiarkowany/znaczny)", def: "Przystosowane stanowisko pracy, dodatkowa 15-minutowa przerwa wliczana do czasu pracy, dodatkowe 10 dni urlopu wypoczynkowego, płatne zwolnienie na badania/zabiegi." }
+  { id: 19, cat: "Diagnoza terapeutyczna", term: "6 etapów procesu terapeutycznego", def: "1. Diagnoza → 2. Określenie celów → 3. Wybór metod → 4. Planowanie → 5. Prowadzenie terapii → 6. Monitorowanie." },
+  { id: 20, cat: "Diagnoza terapeutyczna", term: "3 fazy więzi terapeutycznej", def: "1. Rozmrażanie (nawiązanie więzi) → 2. Obiektywne omawianie problemów → 3. Planowanie przyszłości przez uczestnika." },
+  { id: 21, cat: "Diagnoza terapeutyczna", term: "Diagnoza terapeutyczna vs. medyczna", def: "W TZ najważniejsza jest ocena wydolności czynnościowej (fizycznej, poznawczej, emocjonalnej i społecznej), a nie sama diagnoza medyczna." },
+  { id: 22, cat: "Diagnoza terapeutyczna", term: "Środowiskowe Domy Samopomocy", def: "Typy: A – przewlekle psychicznie chorzy, B – niepełnosprawność intelektualna, C – inne zaburzenia psychiczne, D – autyzm i sprzężone." },
+
+  { id: 23, cat: "Komunikacja i aktywizacja", term: "AAC (komunikacja alternatywna)", def: "Wspomagające i alternatywne sposoby komunikacji (gesty, piktogramy, tablice, aplikacje) dla osób z trudnościami w mowie." },
+  { id: 24, cat: "Komunikacja i aktywizacja", term: "Alfabet Lorma", def: "System punktów, linii i znaków dotykowych na dłoni dla osób głuchoniewidomych." },
+  { id: 25, cat: "Komunikacja i aktywizacja", term: "Fonogesty", def: "Umowne ruchy jednej dłoni przy twarzy mówiącego ułatwiające osobom niesłyszącym odczytywanie mowy z ust." },
+  { id: 26, cat: "Komunikacja i aktywizacja", term: "Blindizmy", def: "Zespoły tików, gestów i póz (np. kołysanie) u osób niewidomych wynikające z braku wzrokowej kontroli zachowania." },
+
+  { id: 27, cat: "BHP i pierwsza pomoc", term: "Bezpieczeństwo w pracowni (niewidomi)", def: "Stałe miejsce pracy, niezmienianie położenia przedmiotów, drzwi całkowicie otwarte lub zamknięte, dobre oświetlenie dla słabowidzących." },
+  { id: 28, cat: "BHP i pierwsza pomoc", term: "Zasady ogólne zajęć", def: "Dostosowanie wysiłku fizycznego i psychicznego do możliwości podopiecznego, unikanie przemęczenia, poszanowanie godności i zasady personalizacji." }
+];
+
+const SCENARIOS = [
+  { tag: "Seniorzy", title: "Trening pamięci: „Wspomnienia z młodości”", time: "45 min", desc: "Rozmowa przy starych fotografiach i znanych melodiach (biblioterapia + muzykoterapia bierna). Cel: aktywizacja pamięci długotrwałej i integracja." },
+  { tag: "Ergoterapia", title: "Praca z gliną / masą solną", time: "45 min", desc: "Ugniatanie, wałkowanie i formowanie prostych naczyń. Cel: usprawnianie motoryki małej, siły dłoni i rozładowanie napięcia." },
+  { tag: "Arteterapia", title: "Malowanie muzyką", time: "30 min", desc: "Swobodne rysowanie lub malowanie farbami do muzyki spokojnej i dynamicznej. Cel: niewerbalna ekspresja emocji." },
+  { tag: "Niepełnosprawność", title: "Spotkanie z dźwiękiem i wibracjami", time: "30 min", desc: "Dla osób z dysfunkcją słuchu: odczuwanie drgań głośnika i gra na prostych instrumentach perkusyjnych Orffa." }
 ];
 
 const EXAMS = [
   {
-    id: "arkusz-1",
-    title: "Arkusz 1: Słownik, klasyfikacja i proces terapeutyczny",
-    desc: "10 pytań testowych na podstawie Słownika, Celów i zadań oraz Arteterapii.",
+    id: "med13-1",
+    title: "Arkusz próbny 1: Podstawy i klasyfikacja TZ",
+    timeSec: 600,
     questions: [
-      {
-        q: "Które zaburzenie mowy polega na tym, że chory rozumie pytania i polecenia, ale nie jest w stanie płynnie wypowiadać słów?",
-        opts: ["Afazja czuciowa", "Afazja ruchowa", "Echolalia", "Agnozja"],
-        ans: 1,
-        exp: "W afazji ruchowej chory zdaje sobie sprawę, co chce powiedzieć, ale ma trudność z artykulacją i płynnością wypowiedzi."
-      },
-      {
-        q: "Najwęższym elementem w klasyfikacji terapii zajęciowej, który różnicuje przede wszystkim użyty materiał lub narzędzie, jest:",
-        opts: ["Rodzaj", "Metoda", "Technika", "Forma pracy"],
-        ans: 2,
-        exp: "Hierarchia terapii zajęciowej to: Rodzaj → Metoda → Technika (gdzie kluczowy jest materiał/narzędzie pracy)."
-      },
-      {
-        q: "Silwoterapia (terapia poprzez spacery po lesie) należy do jakiego rodzaju terapii zajęciowej?",
-        opts: ["Ergoterapii", "Arteterapii", "Socjoterapii (metoda: rekreacja)", "Plastykoterapii"],
-        ans: 2,
-        exp: "Silwoterapia jest techniką w ramach metody rekreacji, która należy do socjoterapii."
-      },
-      {
-        q: "Która kolejność etapów procesu terapeutycznego jest prawidłowa?",
-        opts: [
-          "Diagnoza → Planowanie → Wybór metod → Określenie celów → Prowadzenie → Monitorowanie",
-          "Diagnoza → Określenie celów → Wybór metod → Planowanie → Prowadzenie → Monitorowanie",
-          "Określenie celów → Diagnoza → Planowanie → Prowadzenie → Wybór metod → Monitorowanie",
-          "Diagnoza → Wybór metod → Określenie celów → Prowadzenie → Planowanie → Monitorowanie"
-        ],
-        ans: 1,
-        exp: "Prawidłowa kolejność to: 1. Diagnoza, 2. Określenie celów, 3. Wybór metod, 4. Planowanie, 5. Prowadzenie terapii, 6. Monitorowanie."
-      },
-      {
-        q: "Nieświadome uzupełnianie luk pamięciowych nieprawdziwymi informacjami, w które chory wierzy, to:",
-        opts: ["Halucynacje", "Urojenia", "Konfabulacja", "Dystymia"],
-        ans: 2,
-        exp: "Konfabulacja (wspomnienie rzekome) różni się od kłamstwa tym, że chory jest przekonany o prawdziwości swoich wspomnień."
-      },
-      {
-        q: "Do którego rodzaju terapii zajęciowej zalicza się wikliniarstwo, kaletnictwo i garncarstwo?",
-        opts: ["Ergoterapii", "Socjoterapii", "Arteterapii", "Ludoterapii"],
-        ans: 0,
-        exp: "Ergoterapia to terapia pracą i zajęciami manualnymi z użyciem narzędzi i materiałów (glina, wiklina, skóra, drewno)."
-      },
-      {
-        q: "Środowiskowy Dom Samopomocy (ŚDS) typu D przeznaczony jest dla osób:",
-        opts: [
-          "Przewlekle psychicznie chorych",
-          "Z niepełnosprawnością intelektualną",
-          "Z innymi przewlekłymi zaburzeniami psychicznymi",
-          "Ze spektrum autyzmu lub niepełnosprawnościami sprzężonymi"
-        ],
-        ans: 3,
-        exp: "Podział ŚDS: A – przewlekle psychicznie chorzy, B – niepełnosprawność intelektualna, C – inne zaburzenia psychiczne, D – autyzm i niepełnosprawności sprzężone."
-      },
-      {
-        q: "Na czym polega pierwsza faza relacji terapeutycznej zwana „rozmrażaniem”?",
-        opts: [
-          "Na zaplanowaniu przyszłości po zakończeniu terapii",
-          "Na nawiązaniu silnej więzi opartej na wzajemnej akceptacji",
-          "Na obiektywnej ocenie błędów podopiecznego",
-          "Na doborze narzędzi i materiałów plastycznych"
-        ],
-        ans: 1,
-        exp: "Pierwsza faza („rozmrażanie”) służy wytworzeniu na tyle silnej więzi między terapeutą a uczestnikiem, aby nie została zerwana podczas późniejszej pracy."
-      },
-      {
-        q: "Termin „tetraplegia” (quadriplegia) oznacza:",
-        opts: ["Porażenie jednej kończyny", "Porażenie kończyn dolnych", "Porażenie trzech kończyn", "Porażenie wszystkich czterech kończyn"],
-        ans: 3,
-        exp: "Tetraplegia / quadriplegia to porażenie czterokończynowe (w różnym stopniu)."
-      },
-      {
-        q: "Forma pracy, w której wszyscy uczestnicy wykonują jednocześnie tę samą pracę, ale we własnym tempie, to forma:",
-        opts: ["Grupowa", "Zbiorowa", "Indywidualna", "Kompleksowa"],
-        ans: 1,
-        exp: "W formie zbiorowej wszyscy robią to samo zadanie we własnym tempie; grupowa to praca w małych zespołach 2–6 osób."
-      }
+      { q: "Która kolejność etapów procesu terapeutycznego jest prawidłowa?", opts: ["Diagnoza → Planowanie → Wybór metod → Cele → Prowadzenie → Monitorowanie", "Diagnoza → Określenie celów → Wybór metod → Planowanie → Prowadzenie → Monitorowanie", "Cele → Diagnoza → Planowanie → Metody → Prowadzenie → Monitorowanie", "Diagnoza → Metody → Cele → Prowadzenie → Planowanie → Monitorowanie"], ans: 1, exp: "Właściwa kolejność to: Diagnoza, Określenie celów, Wybór metod i technik, Planowanie, Prowadzenie terapii, Monitorowanie." },
+      { q: "Najwęższym pojęciem w klasyfikacji terapii zajęciowej, które różnicuje użyty materiał lub narzędzie, jest:", opts: ["Rodzaj", "Metoda", "Technika", "Forma pracy"], ans: 2, exp: "Hierarchia: Rodzaj → Metoda → Technika." },
+      { q: "Silwoterapia (terapia spacerami po lesie) należy do:", opts: ["Ergoterapii", "Arteterapii", "Socjoterapii (rekreacja)", "Plastykoterapii"], ans: 2, exp: "Silwoterapia to technika rekreacyjna w ramach socjoterapii." },
+      { q: "W afazji ruchowej chory:", opts: ["Nie rozumie poleceń", "Rozumie mowę, ale ma trudność z płynnym wypowiadaniem słów", "Nie rozpoznaje znanych przedmiotów", "Ma drżenie rąk"], ans: 1, exp: "Afazja ruchowa zaburza ekspresję mowy przy zachowanym rozumieniu." },
+      { q: "Nieświadome uzupełnianie luk pamięciowych zmyślonymi faktami to:", opts: ["Konfabulacja", "Agnozja", "Echolalia", "Dystymia"], ans: 0, exp: "Konfabulacja to wspomnienie rzekome, w którego prawdziwość pacjent wierzy." },
+      { q: "Do ergoterapii zaliczamy:", opts: ["Choreoterapię", "Biblioterapię", "Wikliniarstwo i garncarstwo", "Silwoterapię"], ans: 2, exp: "Ergoterapia to terapia pracą i zajęciami manualnymi." }
     ]
   },
   {
-    id: "arkusz-2",
-    title: "Arkusz 2: Arteterapia i niepełnosprawność sensoryczna",
-    desc: "10 pytań testowych o metodach komunikacji, niewidomych, niesłyszących i arteterapii.",
+    id: "med13-2",
+    title: "Arkusz próbny 2: Niepełnosprawność sensoryczna i BHP",
+    timeSec: 600,
     questions: [
-      {
-        q: "Uszkodzenie słuchu, które nastąpiło u osoby po opanowaniu mowy ustnej, określamy jako wadę:",
-        opts: ["Prelingwalną", "Interlingwalną", "Postlingwalną", "Wrodzoną"],
-        ans: 2,
-        exp: "Wada postlingwalna występuje po opanowaniu mowy – takie osoby określa się jako ogłuchłe."
-      },
-      {
-        q: "Jaką zasadę bezpieczeństwa bezwzględnie stosuje się w pracowni wobec drzwi, gdy przebywają tam osoby niewidome?",
-        opts: [
-          "Drzwi powinny być zawsze uchylone do połowy",
-          "Drzwi powinny być całkowicie otwarte lub całkowicie zamknięte",
-          "Drzwi należy zdemontować",
-          "Drzwi należy otwierać wyłącznie od zewnątrz"
-        ],
-        ans: 1,
-        exp: "Uchylone drzwi stwarzają ryzyko bolesnego urazu głowy/ciała – muszą być całkowicie otwarte lub całkowicie zamknięte."
-      },
-      {
-        q: "System dotykowych znaków, punktów i linii kreślonych na dłoni dla osób głuchoniewidomych to:",
-        opts: ["Fonogesty", "Daktylografia", "Alfabet Lorma", "Piktogramy"],
-        ans: 2,
-        exp: "Alfabet Lorma został stworzony w XIX wieku i służy do komunikacji dotykowej na dłoni."
-      },
-      {
-        q: "Osoby, które całkowicie lub w znacznym stopniu utraciły wzrok później w ciągu życia (powyżej 5. r.ż.), to:",
-        opts: ["Niewidomi od urodzenia", "Ociemniali", "Słabowidzący", "Niedowidzący prelingwalnie"],
-        ans: 1,
-        exp: "Ociemniałymi nazywa się osoby, które utraciły wzrok w późniejszym okresie życia (po 5. roku życia)."
-      },
-      {
-        q: "W jakiej technice muzykoterapii pacjent aktywnie gra na instrumencie lub śpiewa?",
-        opts: ["Biernej (receptywnej)", "Czynnej (aktywnej)", "Profilaktycznej", "Klinicznej"],
-        ans: 1,
-        exp: "Muzykoterapia czynna (aktywna) polega na samodzielnym muzykowaniu (np. na instrumentach Orffa) i śpiewie."
-      },
-      {
-        q: "Zespoły tików, póz i gestów (np. kołysanie się) występujące u osób niewidomych to:",
-        opts: ["Stereotypie słowne", "Blindizmy", "Parestezje", "Akatyzja"],
-        ans: 1,
-        exp: "Blindizmy to odruchy, tiki i pozy u osób niewidomych wynikające z braku wzrokowej kontroli zachowania."
-      },
-      {
-        q: "Jak podczas zajęć z muzykoterapii umożliwić osobie z dysfunkcją słuchu odbiór muzyki?",
-        opts: [
-          "Wyłącznie zwiększyć głośność do maksimum",
-          "Umożliwić odczuwanie drgań (np. dotykanie głośnika)",
-          "Zastąpić muzykę czytaniem tekstu",
-          "Nie włączać osoby niesłyszącej w takie zajęcia"
-        ],
-        ans: 1,
-        exp: "Podopieczny z wadą słuchu powinien brać udział w każdej formie terapii – w muzykoterapii poprzez odczuwanie drgań."
-      },
-      {
-        q: "Który rodzaj biblioterapii wg R. J. Rubin stosuje literaturę wyobrażeniową i dydaktyczną w szkole dla wsparcia rozwoju?",
-        opts: ["Instytucjonalna", "Kliniczna", "Rozwojowa (wychowawcza)", "Receptywna"],
-        ans: 2,
-        exp: "Biblioterapia rozwojowa jest prowadzona np. przez nauczyciela lub bibliotekarza w celach wychowawczych i rozwojowych."
-      },
-      {
-        q: "Pracownik z umiarkowanym lub znacznym stopniem niepełnosprawności (dysfunkcja wzroku) ma prawo do:",
-        opts: [
-          "Dodatkowych 15 minut przerwy wliczanej do czasu pracy i 10 dni dodatkowego urlopu",
-          "Dodatkowych 30 minut przerwy i 5 dni urlopu",
-          "Wyłącznie pracy zdalnej",
-          "Dwóch dodatkowych dni wolnych w miesiącu bez prawa do wynagrodzenia"
-        ],
-        ans: 0,
-        exp: "Zgodnie z dokumentem przysługuje m.in. dodatkowa 15-minutowa przerwa wliczana do czasu pracy oraz dodatkowy 10-dniowy urlop wypoczynkowy."
-      },
-      {
-        q: "Fonogesty wspomagają porozumiewanie się osób niesłyszących poprzez:",
-        opts: [
-          "Pisanie liter na dłoni podopiecznego",
-          "Umowne ruchy jednej dłoni przy twarzy mówiącego ułatwiające odczytywanie mowy z ust",
-          "Używanie wyłącznie białych znaków na czarnym tle",
-          "Przekazywanie poleceń za pomocą muzyki"
-        ],
-        ans: 1,
-        exp: "Fonogesty towarzyszą głośnemu i wyraźnemu mówieniu, pomagając niesłyszącym w tzw. „słuchaniu wizualnym”."
-      }
+      { q: "Drzwi do pracowni, w której przebywają osoby niewidome, powinny być:", opts: ["Uchylone do połowy", "Całkowicie otwarte lub całkowicie zamknięte", "Zawsze otwarte na 20 cm", "Zawsze zablokowane"], ans: 1, exp: "Uchylone drzwi to duże zagrożenie urazem dla osoby niewidomej." },
+      { q: "Alfabet Lorma służy do komunikacji z osobami:", opts: ["Niesłyszącymi", "Głuchoniewidomymi", "Z afazją czuciową", "Z niepełnosprawnością ruchową"], ans: 1, exp: "To system znaków dotykowych kreślonych na dłoni." },
+      { q: "Osoba, która utraciła wzrok po 5. roku życia, to osoba:", opts: ["Niewidoma od urodzenia", "Ociemniała", "Prelingwalna", "Interlingwalna"], ans: 1, exp: "Ociemniałymi nazywa się osoby tracące wzrok w późniejszym okresie życia." },
+      { q: "W jakiej technice muzykoterapii pacjent aktywnie gra na instrumencie lub śpiewa?", opts: ["Biernej (receptywnej)", "Czynnej (aktywnej)", "Profilaktycznej", "Klinicznej"], ans: 1, exp: "Muzykoterapia czynna angażuje pacjenta w muzykowanie." },
+      { q: "Uszkodzenie słuchu po opanowaniu mowy ustnej to wada:", opts: ["Prelingwalna", "Interlingwalna", "Postlingwalna", "Wrodzona"], ans: 2, exp: "Wada postlingwalna dotyczy osób ogłuchłych." },
+      { q: "Środowiskowy Dom Samopomocy typu D jest przeznaczony dla osób:", opts: ["Przewlekle psychicznie chorych", "Z niepełnosprawnością intelektualną", "Z innymi zaburzeniami psychicznymi", "Ze spektrum autyzmu lub niepełnosprawnościami sprzężonymi"], ans: 3, exp: "Typ D obejmuje spektrum autyzmu i niepełnosprawności sprzężone." }
     ]
   }
 ];
 
+const CHECKLIST = [
+  "Przeprowadzenie wywiadu i diagnozy funkcjonalnej podopiecznego",
+  "Sformułowanie celów terapii dopasowanych do możliwości pacjenta",
+  "Dobór bezpiecznych materiałów i narzędzi (BHP)",
+  "Poprowadzenie zajęć grupowych i indywidualnych",
+  "Zastosowanie elementów komunikacji alternatywnej (AAC)",
+  "Monitorowanie i ocena efektów prowadzonej terapii"
+];
+
 // State
-let mastered = JSON.parse(localStorage.getItem("tz_mastered") || "[]");
-let examScores = JSON.parse(localStorage.getItem("tz_scores") || "{}");
-let activeFcCat = "Wszystkie";
-let activeGlCat = "Wszystkie";
+let mastered = JSON.parse(localStorage.getItem("med13_mastered") || "[]");
+let favs = JSON.parse(localStorage.getItem("med13_favs") || "[]");
+let xp = parseInt(localStorage.getItem("med13_xp") || "0", 10);
+let examHistory = JSON.parse(localStorage.getItem("med13_history") || "[]");
+let checks = JSON.parse(localStorage.getItem("med13_checks") || "[]");
+
+let activeCat = "Wszystkie";
 let deck = [...TERMS];
 let fcIndex = 0;
+let timerInterval = null;
+let curExam = null, qIdx = 0, score = 0, answered = false, timeLeft = 0;
 
-let currentExam = null;
-let qIndex = 0;
-let score = 0;
-let answered = false;
-
-const cats = ["Wszystkie", ...new Set(TERMS.map(t => t.cat))];
-
-function updatePill() {
-  document.getElementById("masteredPill").textContent = `${mastered.length} / ${TERMS.length} umiem`;
+function addXP(val) {
+  xp += val;
+  localStorage.setItem("med13_xp", xp);
+  updateStats();
 }
 
-function switchTab(tab, btn) {
-  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+function updateStats() {
+  const lvl = Math.floor(xp / 100) + 1;
+  document.getElementById("xpPill").textContent = `Poz. ${lvl} • ${xp} XP`;
+  const pct = Math.round((mastered.length / TERMS.length) * 100);
+  document.getElementById("heroProgressFill").style.width = `${pct}%`;
+  document.getElementById("heroMastered").textContent = `Opanowane pojęcia: ${mastered.length} / ${TERMS.length}`;
+  document.getElementById("heroPct").textContent = `${pct}%`;
+}
+
+function go(view) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById(`tab-${tab}`).classList.add("active");
-  btn.classList.add("active");
-  if (tab === "exams") renderExamSelector();
+  document.getElementById(`view-${view}`).classList.add("active");
+  const idx = ["home", "academy", "practice", "exams", "planner"].indexOf(view);
+  if (idx >= 0) document.querySelectorAll(".nav-btn")[idx].classList.add("active");
+  if (view === "exams") renderExamSelector();
+  if (view === "planner") renderFavs();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* FLASHCARDS */
-function renderFcChips() {
-  const wrap = document.getElementById("fcCategories");
-  wrap.innerHTML = cats.map(c =>
-    `<button class="chip ${c === activeFcCat ? "active" : ""}" onclick="setFcCat('${c}')">${c}</button>`
+/* Home widgets */
+function initHome() {
+  const day = new Date().getDate();
+  const daily = TERMS[day % TERMS.length];
+  document.getElementById("dailyTerm").textContent = daily.term;
+  document.getElementById("dailyDef").textContent = daily.def;
+
+  const q = EXAMS[0].questions[day % EXAMS[0].questions.length];
+  const box = document.getElementById("dailyQuestionBox");
+  box.innerHTML = `<p style="font-weight:700;color:var(--navy);margin-bottom:8px;">${q.q}</p>` +
+    q.opts.map((o, i) => `<button class="opt-btn" onclick="answerDaily(this, ${i === q.ans}, '${q.exp.replace(/'/g, "\\'")}')">${o}</button>`).join("") +
+    `<div class="explain-box" id="dailyExp"></div>`;
+}
+
+function answerDaily(btn, ok, exp) {
+  if (btn.parentElement.dataset.done) return;
+  btn.parentElement.dataset.done = "1";
+  btn.classList.add(ok ? "correct" : "wrong");
+  const e = document.getElementById("dailyExp");
+  e.innerHTML = (ok ? "<strong>Brawo! (+15 XP)</strong> " : "<strong>Wyjaśnienie:</strong> ") + exp;
+  e.style.display = "block";
+  if (ok) addXP(15);
+}
+
+/* Academy & Flashcards */
+function renderCats() {
+  const cats = ["Wszystkie", ...new Set(TERMS.map(t => t.cat))];
+  document.getElementById("academyCats").innerHTML = cats.map(c =>
+    `<button class="chip ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
   ).join("");
 }
 
-function setFcCat(cat) {
-  activeFcCat = cat;
+function setCat(cat) {
+  activeCat = cat;
   deck = cat === "Wszystkie" ? [...TERMS] : TERMS.filter(t => t.cat === cat);
   fcIndex = 0;
-  renderFcChips();
+  renderCats();
   renderCard();
+  renderGlossary();
 }
 
 function renderCard() {
-  const card = deck[fcIndex];
+  const t = deck[fcIndex];
   document.getElementById("card3d").classList.remove("is-flipped");
+  document.getElementById("fcMetaCat").textContent = mastered.includes(t.id) ? "✓ Opanowane" : "Do nauki";
   document.getElementById("fcCounter").textContent = `${fcIndex + 1} / ${deck.length}`;
-  document.getElementById("fcCat").textContent = card.cat;
-  document.getElementById("fcTerm").textContent = card.term;
-  document.getElementById("fcDef").textContent = card.def;
-  const isDone = mastered.includes(card.id);
-  const st = document.getElementById("fcStatus");
-  st.textContent = isDone ? "✓ Opanowane" : "Do nauki";
-  st.style.color = isDone ? "var(--green)" : "var(--muted)";
+  document.getElementById("fcTag").textContent = t.cat;
+  document.getElementById("fcTerm").textContent = t.term;
+  document.getElementById("fcDef").textContent = t.def;
 }
 
-function flipCard() {
-  document.getElementById("card3d").classList.toggle("is-flipped");
+function flipCard() { document.getElementById("card3d").classList.toggle("is-flipped"); }
+function nextCard() { fcIndex = (fcIndex + 1) % deck.length; renderCard(); }
+function prevCard() { fcIndex = (fcIndex - 1 + deck.length) % deck.length; renderCard(); }
+function shuffleCards() {
+  deck.sort(() => Math.random() - 0.5);
+  fcIndex = 0;
+  renderCard();
 }
 
 function markCard(know) {
   const id = deck[fcIndex].id;
-  if (know && !mastered.includes(id)) mastered.push(id);
-  if (!know) mastered = mastered.filter(x => x !== id);
-  localStorage.setItem("tz_mastered", JSON.stringify(mastered));
-  updatePill();
+  if (know) {
+    if (!mastered.includes(id)) {
+      mastered.push(id);
+      addXP(10);
+    }
+  } else {
+    mastered = mastered.filter(x => x !== id);
+  }
+  localStorage.setItem("med13_mastered", JSON.stringify(mastered));
+  updateStats();
   nextCard();
 }
 
-function nextCard() {
-  fcIndex = (fcIndex + 1) % deck.length;
-  renderCard();
-}
-
-function prevCard() {
-  fcIndex = (fcIndex - 1 + deck.length) % deck.length;
-  renderCard();
-}
-
-function shuffleCards() {
-  for (let i = deck.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [deck[i], deck[j]] = [deck[j], deck[i]];
-  }
-  fcIndex = 0;
-  renderCard();
-}
-
-/* GLOSSARY */
-function renderGlChips() {
-  const wrap = document.getElementById("glCategories");
-  wrap.innerHTML = cats.map(c =>
-    `<button class="chip ${c === activeGlCat ? "active" : ""}" onclick="setGlCat('${c}')">${c}</button>`
-  ).join("");
-}
-
-function setGlCat(cat) {
-  activeGlCat = cat;
-  renderGlChips();
-  renderGlossary();
-}
-
 function renderGlossary() {
-  const q = document.getElementById("glossarySearch").value.trim().toLowerCase();
-  const filtered = TERMS.filter(t => {
-    const okCat = activeGlCat === "Wszystkie" || t.cat === activeGlCat;
-    const okQ = !q || t.term.toLowerCase().includes(q) || t.def.toLowerCase().includes(q);
-    return okCat && okQ;
-  });
-  const list = document.getElementById("glossaryList");
-  if (!filtered.length) {
-    list.innerHTML = `<p style="color:var(--muted);text-align:center;padding:24px;">Brak pasujących pojęć.</p>`;
-    return;
-  }
-  list.innerHTML = filtered.map(t => `
-    <div class="glossary-item">
-      <div class="glossary-item-head">
-        <div class="glossary-term">${t.term}</div>
-        <div class="glossary-tag">${t.cat}</div>
+  const q = document.getElementById("glossarySearch").value.toLowerCase();
+  const list = TERMS.filter(t =>
+    (activeCat === "Wszystkie" || t.cat === activeCat) &&
+    (!q || t.term.toLowerCase().includes(q) || t.def.toLowerCase().includes(q))
+  );
+  document.getElementById("glossaryList").innerHTML = list.map(t => `
+    <div class="list-item">
+      <div class="list-item-head">
+        <span class="list-term">${t.term}</span>
+        <button class="fav-btn ${favs.includes(t.id) ? "active" : ""}" onclick="toggleFav(${t.id})">${favs.includes(t.id) ? "★" : "☆"}</button>
       </div>
-      <div class="glossary-def">${t.def}</div>
+      <div style="font-size:0.86rem;color:var(--muted);">${t.def}</div>
+    </div>
+  `).join("") || `<p style="color:var(--muted);font-size:0.88rem;">Brak wyników.</p>`;
+}
+
+function toggleFav(id) {
+  favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+  localStorage.setItem("med13_favs", JSON.stringify(favs));
+  renderGlossary();
+  renderFavs();
+}
+
+/* Practice */
+function renderScenarios() {
+  document.getElementById("scenariosList").innerHTML = SCENARIOS.map(s => `
+    <div class="card" style="margin-bottom:0;">
+      <span class="tag">${s.tag} • ${s.time}</span>
+      <h4 style="color:var(--navy);margin-bottom:4px;">${s.title}</h4>
+      <p style="font-size:0.85rem;color:var(--muted);">${s.desc}</p>
     </div>
   `).join("");
 }
 
-/* EXAMS */
-function renderExamSelector() {
-  document.getElementById("examRunner").style.display = "none";
-  const el = document.getElementById("examSelector");
-  el.style.display = "grid";
-  el.innerHTML = EXAMS.map(ex => {
-    const best = examScores[ex.id];
-    return `
-      <div class="exam-card">
-        <div>
-          <h3>${ex.title}</h3>
-          <p>${ex.desc}</p>
-          ${best !== undefined ? `<div class="exam-score">Najlepszy wynik: ${best}%</div>` : ""}
-        </div>
-        <button class="btn-primary" onclick="startExam('${ex.id}')">Start</button>
-      </div>
-    `;
-  }).join("");
+function generatePlan() {
+  const client = document.getElementById("genClient").value;
+  const goal = document.getElementById("genGoal").value;
+  const method = document.getElementById("genMethod").value;
+  const time = document.getElementById("genTime").value;
+  const text = `PLAN ZAJĘĆ TERAPEUTYCZNYCH (${time})
+Podopieczny: ${client}
+Cel główny: ${goal}
+Metoda: ${method}
+
+1. Wprowadzenie (5–10 min): powitanie, sprawdzenie samopoczucia, omówienie zasad BHP.
+2. Część główna: realizacja ćwiczenia dopasowanego do możliwości i tempa podopiecznego.
+3. Podsumowanie (5–10 min): wyciszenie, pochwała za wysiłek, krótka ocena efektów i notatka do dokumentacji.`;
+  document.getElementById("genOutput").innerHTML = `<textarea rows="8" style="background:#f8fafc;">${text}</textarea>`;
 }
 
-function startExam(id) {
-  currentExam = EXAMS.find(e => e.id === id);
-  qIndex = 0;
-  score = 0;
+function checkCase(btn, ok) {
+  btn.classList.add(ok ? "correct" : "wrong");
+  document.getElementById("caseExplain").style.display = "block";
+  if (ok) addXP(20);
+}
+
+/* Exams */
+function renderExamSelector() {
+  clearInterval(timerInterval);
+  document.getElementById("examRunner").style.display = "none";
+  const el = document.getElementById("examSelector");
+  el.style.display = "block";
+  const historyHtml = examHistory.length ? `
+    <div class="card">
+      <span class="tag">Historia wyników</span>
+      ${examHistory.slice(0, 5).map(h => `<div class="list-item" style="display:flex;justify-content:space-between;font-size:0.86rem;"><span>${h.title}</span><strong style="color:${h.pct >= 50 ? "var(--green)" : "var(--red)"};">${h.pct}% (${h.date})</strong></div>`).join("")}
+    </div>` : "";
+  el.innerHTML = `<div class="grid-2">${EXAMS.map(ex => `
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div>
+        <span class="tag">${ex.questions.length} pytań • 10 min</span>
+        <h3 style="color:var(--navy);margin-bottom:6px;">${ex.title}</h3>
+      </div>
+      <div class="btn-row" style="margin-top:10px;margin-bottom:0;">
+        <button class="btn-primary" onclick="startExam('${ex.id}', false)">Start</button>
+        <button class="btn-soft" onclick="startExam('${ex.id}', true)">Losuj pytania</button>
+      </div>
+    </div>`).join("")}</div>${historyHtml}`;
+}
+
+function startExam(id, shuffle) {
+  const base = EXAMS.find(e => e.id === id);
+  curExam = { ...base, questions: [...base.questions] };
+  if (shuffle) curExam.questions.sort(() => Math.random() - 0.5);
+  qIdx = 0; score = 0; timeLeft = curExam.timeSec;
   document.getElementById("examSelector").style.display = "none";
   document.getElementById("examRunner").style.display = "block";
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const tEl = document.getElementById("examTimer");
+    if (tEl) {
+      const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+      const s = String(timeLeft % 60).padStart(2, "0");
+      tEl.textContent = `⏱ ${m}:${s}`;
+    }
+    if (timeLeft <= 0) finishExam();
+  }, 1000);
   renderQuestion();
 }
 
 function renderQuestion() {
   answered = false;
-  const q = currentExam.questions[qIndex];
-  const letters = ["A", "B", "C", "D"];
+  const q = curExam.questions[qIdx];
+  const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+  const s = String(timeLeft % 60).padStart(2, "0");
   document.getElementById("examRunner").innerHTML = `
-    <div class="quiz-box">
-      <div class="quiz-header">
-        <span>${currentExam.title}</span>
-        <span>Pytanie ${qIndex + 1} / ${currentExam.questions.length}</span>
+    <div class="card">
+      <div class="quiz-meta">
+        <span>Pytanie ${qIdx + 1} / ${curExam.questions.length}</span>
+        <span class="timer-pill" id="examTimer">⏱ ${m}:${s}</span>
       </div>
       <div class="quiz-q">${q.q}</div>
-      <div class="quiz-opts">
-        ${q.opts.map((o, idx) => `<button class="opt-btn" id="opt-${idx}" onclick="answer(${idx})"><strong>${letters[idx]}.</strong> ${o}</button>`).join("")}
+      ${q.opts.map((o, i) => `<button class="opt-btn" id="qopt-${i}" onclick="answerExam(${i})">${o}</button>`).join("")}
+      <div class="explain-box" id="examExplain"></div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button onclick="renderExamSelector()">Przerwij</button>
+        <button class="btn-primary" id="examNextBtn" style="display:none;" onclick="nextExamQ()">${qIdx + 1 < curExam.questions.length ? "Następne →" : "Zakończ"}</button>
       </div>
-      <div class="quiz-explain" id="quizExplain"></div>
-      <div class="controls">
-        <button onclick="renderExamSelector()">← Lista arkuszy</button>
-        <button class="btn-primary" id="nextQBtn" style="display:none;" onclick="nextQuestion()">${qIndex + 1 < currentExam.questions.length ? "Następne →" : "Zobacz wynik"}</button>
-      </div>
-    </div>
-  `;
+    </div>`;
 }
 
-function answer(idx) {
+function answerExam(i) {
   if (answered) return;
   answered = true;
-  const q = currentExam.questions[qIndex];
-  if (idx === q.ans) score++;
-  q.opts.forEach((_, i) => {
-    const btn = document.getElementById(`opt-${i}`);
-    if (i === q.ans) btn.classList.add("correct");
-    else if (i === idx) btn.classList.add("wrong");
+  const q = curExam.questions[qIdx];
+  if (i === q.ans) score++;
+  q.opts.forEach((_, idx) => {
+    const b = document.getElementById(`qopt-${idx}`);
+    if (idx === q.ans) b.classList.add("correct");
+    else if (idx === i) b.classList.add("wrong");
   });
-  const exp = document.getElementById("quizExplain");
-  exp.innerHTML = `<strong>Wyjaśnienie:</strong> ${q.exp}`;
-  exp.style.display = "block";
-  document.getElementById("nextQBtn").style.display = "block";
+  const e = document.getElementById("examExplain");
+  e.innerHTML = `<strong>Wyjaśnienie:</strong> ${q.exp}`;
+  e.style.display = "block";
+  document.getElementById("examNextBtn").style.display = "block";
 }
 
-function nextQuestion() {
-  qIndex++;
-  if (qIndex < currentExam.questions.length) {
-    renderQuestion();
-  } else {
-    const pct = Math.round((score / currentExam.questions.length) * 100);
-    if (examScores[currentExam.id] === undefined || pct > examScores[currentExam.id]) {
-      examScores[currentExam.id] = pct;
-      localStorage.setItem("tz_scores", JSON.stringify(examScores));
-    }
-    const passed = pct >= 50;
-    document.getElementById("examRunner").innerHTML = `
-      <div class="quiz-box summary-box">
-        <div style="color:${passed ? "var(--green)" : "var(--red)"};font-weight:700;">
-          ${passed ? "ZALICZONE ✓" : "DO POWTÓRKI"}
-        </div>
-        <div class="summary-score">${pct}%</div>
-        <p style="color:var(--muted);margin-bottom:18px;">Poprawne odpowiedzi: ${score} z ${currentExam.questions.length}</p>
-        <div class="controls">
-          <button onclick="renderExamSelector()">Lista arkuszy</button>
-          <button class="btn-primary" onclick="startExam('${currentExam.id}')">Rozwiąż ponownie</button>
-        </div>
-      </div>
-    `;
-  }
+function nextExamQ() {
+  qIdx++;
+  if (qIdx < curExam.questions.length) renderQuestion();
+  else finishExam();
+}
+
+function finishExam() {
+  clearInterval(timerInterval);
+  const pct = Math.round((score / curExam.questions.length) * 100);
+  examHistory.unshift({ title: curExam.title, pct, date: new Date().toLocaleDateString("pl-PL") });
+  localStorage.setItem("med13_history", JSON.stringify(examHistory.slice(0, 10)));
+  addXP(50);
+  document.getElementById("examRunner").innerHTML = `
+    <div class="card" style="text-align:center;padding:28px;">
+      <div style="font-weight:800;color:${pct >= 50 ? "var(--green)" : "var(--red)"};">${pct >= 50 ? "ZALICZONE ✓" : "DO POWTÓRKI"}</div>
+      <div style="font-size:2.6rem;font-weight:800;color:var(--navy);margin:6px 0;">${pct}%</div>
+      <p style="color:var(--muted);margin-bottom:16px;">Wynik: ${score} / ${curExam.questions.length} (+50 XP)</p>
+      <button class="btn-primary" onclick="renderExamSelector()">Wróć do arkuszy</button>
+    </div>`;
+}
+
+/* Planner & Notes */
+function saveNotes() {
+  localStorage.setItem("med13_notes", document.getElementById("userNotes").value);
+  const s = document.getElementById("notesSaved");
+  s.textContent = "Zapisano ✓";
+  setTimeout(() => s.textContent = "", 2000);
+}
+
+function renderChecklist() {
+  document.getElementById("checklistWrap").innerHTML = CHECKLIST.map((item, i) => `
+    <label class="check-item">
+      <input type="checkbox" ${checks.includes(i) ? "checked" : ""} onchange="toggleCheck(${i})" />
+      <span>${item}</span>
+    </label>
+  `).join("");
+}
+
+function toggleCheck(i) {
+  checks = checks.includes(i) ? checks.filter(x => x !== i) : [...checks, i];
+  localStorage.setItem("med13_checks", JSON.stringify(checks));
+}
+
+function renderFavs() {
+  const list = TERMS.filter(t => favs.includes(t.id));
+  document.getElementById("favList").innerHTML = list.length
+    ? list.map(t => `<div class="list-item"><div class="list-term">${t.term}</div><div style="font-size:0.85rem;color:var(--muted);">${t.def}</div></div>`).join("")
+    : `<p style="font-size:0.86rem;color:var(--muted);">Brak ulubionych pojęć. Kliknij gwiazdkę ☆ w Akademii.</p>`;
 }
 
 // Init
-updatePill();
-renderFcChips();
+document.getElementById("userNotes").value = localStorage.getItem("med13_notes") || "";
+updateStats();
+initHome();
+renderCats();
 renderCard();
-renderGlChips();
 renderGlossary();
+renderScenarios();
+renderChecklist();
+renderFavs();
 </script>
 </body>
 </html>
