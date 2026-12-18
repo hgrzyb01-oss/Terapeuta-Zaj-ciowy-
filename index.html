@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f243d" />
-  <title>Akademia MED.13 – Terapeuta Zajęciowy</title>
+  <title>Akademia MED.13 – Praktyka Terapeutyczna</title>
   <style>
     :root {
       --navy: #0f243d;
@@ -460,6 +460,11 @@
     .list-term { font-weight: 700; color: var(--navy); }
     .fav-btn { background: none; border: none; padding: 2px 6px; font-size: 1.1rem; color: var(--muted); }
     .fav-btn.active { color: #f59e0b; }
+
+    /* Symulacja krokowa */
+    .sim-step { margin-bottom: 12px; }
+    .sim-label { font-weight: 700; font-size: 0.82rem; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+    .sim-option-container { display: grid; gap: 8px; }
   </style>
 </head>
 <body>
@@ -592,11 +597,61 @@
     </div>
   </section>
 
-  <!-- 3. PRAKTYKA TERAPEUTYCZNA -->
+  <!-- 3. PRAKTYKA TERAPEUTYCZNA (SIMULATOR) -->
   <section id="view-practice" class="view">
     <h2 class="section-title">Praktyka terapeutyczna</h2>
-    <p class="section-sub">Biblioteka ćwiczeń, generator planów zajęć i przypadki kliniczne.</p>
+    <p class="section-sub">Symulacja krok po kroku: diagnoza funkcjonalna, plan i ocena efektów.</p>
 
+    <div class="card" id="simWizard">
+      <span class="tag">Symulacja zadania praktycznego CKE</span>
+      <h3 style="color:var(--navy);margin-bottom:6px;">Przypadek kliniczny: Pan Marek (72 l.) po udarze</h3>
+      <p style="font-size:0.9rem;margin-bottom:14px;color:var(--muted);">
+        Pacjent po udarze lewej półkuli mózgu. Występuje afazja ruchowa (rozumie polecenia, ma trudności z mówieniem) oraz niedowład i spastyczność prawej ręki.
+      </p>
+
+      <!-- KROK 1 -->
+      <div class="sim-step" id="simStep1">
+        <div class="sim-label">Krok 1: Diagnoza funkcjonalna (Co stanowi główną barierę w samoobsłudze?)</div>
+        <div class="sim-option-container">
+          <button class="opt-btn" onclick="simStep(1, false)">A. Całkowita utrata słuchu i deficyt poznawczy.</button>
+          <button class="opt-btn" onclick="simStep(1, true)">B. Zaburzenia ekspresji mowy i obniżona sprawność manualna prawej dłoni.</button>
+          <button class="opt-btn" onclick="simStep(1, false)">C. Agnozja wzrokowa i lęk przestrzenny.</button>
+        </div>
+      </div>
+
+      <!-- KROK 2 -->
+      <div class="sim-step" id="simStep2" style="display:none;">
+        <div class="sim-label">Krok 2: Ustalenie celu terapii (SMART)</div>
+        <div class="sim-option-container">
+          <button class="opt-btn" onclick="simStep(2, true)">A. Usprawnienie chwytu i komunikacja z użyciem alternatywnych metod (AAC).</button>
+          <button class="opt-btn" onclick="simStep(2, false)">B. Całkowity powrót do sprawności ruchowej w 3 dni.</button>
+          <button class="opt-btn" onclick="simStep(2, false)">C. Ograniczenie kontaktu z otoczeniem do czasu wyleczenia.</button>
+        </div>
+      </div>
+
+      <!-- KROK 3 -->
+      <div class="sim-step" id="simStep3" style="display:none;">
+        <div class="sim-label">Krok 3: Dobór metod i BHP w pracowni</div>
+        <div class="sim-option-container">
+          <button class="opt-btn" onclick="simStep(3, true)">A. Ćwiczenia manualne masami plastycznymi, proste tablice komunikacyjne i redukcja hałasu.</button>
+          <button class="opt-btn" onclick="simStep(3, false)">B. Praca z ostrymi narzędziami bez nadzoru dla przełamania lęku.</button>
+          <button class="opt-btn" onclick="simStep(3, false)">C. Całkowita rezygnacja z ruchu na rzecz muzykoterapii biernej.</button>
+        </div>
+      </div>
+
+      <!-- KROK 4 -->
+      <div class="sim-step" id="simStep4" style="display:none;">
+        <div class="sim-label">Krok 4: Weryfikacja i dokumentacja terapii</div>
+        <div class="sim-option-container">
+          <button class="opt-btn" onclick="simStep(4, true)">A. Obserwacja zakresu ruchów, ocena stopnia zaangażowania i zapis w Karcie Uczestnika.</button>
+          <button class="opt-btn" onclick="simStep(4, false)">B. Brak dokumentacji, wystarczy ustna informacja dla rodziny.</button>
+        </div>
+      </div>
+
+      <div class="explain-box" id="simExplain" style="margin-top:14px;"></div>
+    </div>
+
+    <!-- GENERATOR -->
     <div class="card">
       <span class="tag">Generator planów terapii</span>
       <h3 style="color:var(--navy);margin-bottom:10px;">Utwórz scenariusz zajęć</h3>
@@ -638,20 +693,6 @@
       </div>
       <button class="btn-primary" onclick="generatePlan()">Wygeneruj plan zajęć</button>
       <div id="genOutput" style="margin-top:12px;"></div>
-    </div>
-
-    <div class="card">
-      <span class="tag">Przypadek kliniczny</span>
-      <h3 style="color:var(--navy);margin-bottom:6px;">Senior po udarze mózgu</h3>
-      <p style="font-size:0.9rem;margin-bottom:10px;">
-        Pan Marek (72 l.) przebył udar lewej półkuli. Ma trudności z płynnym wypowiadaniem słów (rozumie polecenia) oraz niedowład prawej dłoni. Jakie działania terapeutyczne dobierzesz jako pierwsze?
-      </p>
-      <button class="opt-btn" onclick="checkCase(this, false)">A. Złożone krzyżówki pisane prawą ręką i głośne czytanie długiego tekstu.</button>
-      <button class="opt-btn" onclick="checkCase(this, true)">B. Komunikację wspomagającą (AAC, krótkie pytania tak/nie) oraz ćwiczenia chwytu miękką masą plastyczną i muzykę relaksacyjną.</button>
-      <button class="opt-btn" onclick="checkCase(this, false)">C. Szydełkowanie w grupie i samodzielne gotowanie w szybkim tempie.</button>
-      <div class="explain-box" id="caseExplain">
-        <strong>Omówienie:</strong> Pan Marek ma objawy afazji ruchowej (rozumie mowę, ale trudno mu mówić) i niedowładu. Należy obniżyć frustrację przez proste formy komunikacji (AAC) i stopniowo usprawniać dłoń prostymi technikami plastycznymi/ergoterapeutycznymi bez nadmiernego obciążenia.
-      </div>
     </div>
 
     <h3 style="color:var(--navy);margin:14px 0 8px;">Biblioteka scenariuszy</h3>
@@ -709,7 +750,7 @@ const TERMS = [
 
   { id: 7, cat: "Psychologia i pedagogika", term: "Afazja ruchowa vs. czuciowa", def: "Ruchowa: chory rozumie mowę, ale nie może płynnie mówić. Czuciowa: chory nie rozumie pytań i poleceń." },
   { id: 8, cat: "Psychologia i pedagogika", term: "Agnozja", def: "Utrata zdolności rozpoznawania oczywistych przedmiotów lub zdarzeń (najczęściej wzrokowa)." },
-  { id: 9, cat: "Psychologia i pedagogika", term: "Amnezja wsteczna vs. następcza", def: "Wsteczna: utrata wspomnień sprzed choroby. Następcza: trudność w zapamiętywaniu nowych faktów." },
+  { id: 9, cat: "Psychologia i pedagogika", term: "Amnezja wsteczna vs. następcza", def: "Wsteczna: utrata wspomnień sprzed choroby. Następcza: trudność w zapamięrywaniu nowych faktów." },
   { id: 10, cat: "Psychologia i pedagogika", term: "Konfabulacja", def: "Wspomnienie rzekome – nieświadome uzupełnianie luk pamięciowych nieprawdziwymi informacjami, w które chory wierzy." },
   { id: 11, cat: "Psychologia i pedagogika", term: "Echolalia", def: "Bezcelowe powtarzanie słów lub zwrotów wypowiedzianych przez inne osoby." },
   { id: 12, cat: "Psychologia i pedagogika", term: "Rewalidacja", def: "Całokształt działań edukacyjnych, terapeutycznych i wychowawczych przywracających osobie z niepełnosprawnością możliwie pełną sprawność." },
@@ -766,7 +807,7 @@ const EXAMS = [
       { q: "Osoba, która utraciła wzrok po 5. roku życia, to osoba:", opts: ["Niewidoma od urodzenia", "Ociemniała", "Prelingwalna", "Interlingwalna"], ans: 1, exp: "Ociemniałymi nazywa się osoby tracące wzrok w późniejszym okresie życia." },
       { q: "W jakiej technice muzykoterapii pacjent aktywnie gra na instrumencie lub śpiewa?", opts: ["Biernej (receptywnej)", "Czynnej (aktywnej)", "Profilaktycznej", "Klinicznej"], ans: 1, exp: "Muzykoterapia czynna angażuje pacjenta w muzykowanie." },
       { q: "Uszkodzenie słuchu po opanowaniu mowy ustnej to wada:", opts: ["Prelingwalna", "Interlingwalna", "Postlingwalna", "Wrodzona"], ans: 2, exp: "Wada postlingwalna dotyczy osób ogłuchłych." },
-      { q: "Środowiskowy Dom Samopomocy typu D jest przeznaczony dla osób:", opts: ["Przewlekle psychicznie chorych", "Z niepełnosprawnością intelektualną", "Z innymi zaburzeniami psychicznymi", "Ze spektrum autyzmu lub niepełnosprawnościami sprzężonymi"], ans: 3, exp: "Typ D obejmuje spektrum autyzmu i niepełnosprawności sprzężone." }
+      { q: "Środowiskowy Dom Samopomocy typu D jest przeznaczony dla osób:", opts: ["Przewlekle psychicznie chorych", "Z niepełnosprawnością intelektualną", "Z innymi zaburzyczeniami psychicznymi", "Ze spektrum autyzmu lub niepełnosprawnościami sprzężonymi"], ans: 3, exp: "Typ D obejmuje spektrum autyzmu i niepełnosprawności sprzężone." }
     ]
   }
 ];
@@ -816,6 +857,7 @@ function go(view) {
   if (idx >= 0) document.querySelectorAll(".nav-btn")[idx].classList.add("active");
   if (view === "exams") renderExamSelector();
   if (view === "planner") renderFavs();
+  resetSim();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -918,7 +960,37 @@ function toggleFav(id) {
   renderFavs();
 }
 
-/* Practice */
+/* Practice & Simulation */
+let simStepVal = 1;
+
+function simStep(stepNum, isOk) {
+  if (!isOk) {
+    const e = document.getElementById("simExplain");
+    e.innerHTML = "<strong>Uwaga:</strong> To podejście nie uwzględnia specyfiki schorzenia pacjenta lub narusza zasady bezpieczeństwa. Spróbuj ponownie lub przeanalizuj dostępne metody.";
+    e.style.display = "block";
+    e.style.borderColor = "var(--red)";
+    return;
+  }
+  
+  document.getElementById(`simStep${stepNum}`).style.display = "none";
+  if (stepNum < 4) {
+    document.getElementById(`simStep${stepNum + 1}`).style.display = "block";
+    document.getElementById("simExplain").style.display = "none";
+  } else {
+    const e = document.getElementById("simExplain");
+    e.innerHTML = "<strong>Gratulacje!</strong> Prawidłowo przeprowadziłeś pełny proces terapeutyczny. Zdiagnozowano deficyty, postawiono cele SMART, dobrano bezpieczne techniki i zaplanowano weryfikację. (+50 XP)";
+    e.style.display = "block";
+    e.style.borderColor = "var(--green)";
+    addXP(50);
+  }
+}
+
+function resetSim() {
+  for (let i = 2; i <= 4; i++) document.getElementById(`simStep${i}`).style.display = "none";
+  document.getElementById("simStep1").style.display = "block";
+  document.getElementById("simExplain").style.display = "none";
+}
+
 function renderScenarios() {
   document.getElementById("scenariosList").innerHTML = SCENARIOS.map(s => `
     <div class="card" style="margin-bottom:0;">
@@ -943,12 +1015,6 @@ Metoda: ${method}
 2. Część główna: realizacja ćwiczenia dopasowanego do możliwości i tempa podopiecznego.
 3. Podsumowanie (5–10 min): wyciszenie, pochwała za wysiłek, krótka ocena efektów i notatka do dokumentacji.`;
   document.getElementById("genOutput").innerHTML = `<textarea rows="8" style="background:#f8fafc;">${text}</textarea>`;
-}
-
-function checkCase(btn, ok) {
-  btn.classList.add(ok ? "correct" : "wrong");
-  document.getElementById("caseExplain").style.display = "block";
-  if (ok) addXP(20);
 }
 
 /* Exams */
